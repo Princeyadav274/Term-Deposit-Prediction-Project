@@ -1,7 +1,8 @@
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.svm import SVC
+from sklearn.svm import LinearSVC
+from sklearn.calibration import CalibratedClassifierCV
 from xgboost import XGBClassifier
 import joblib
 import os
@@ -27,15 +28,17 @@ def train_random_forest(X_train, y_train):
     return model
 
 def train_svm(X_train, y_train):
-    """Train SVM with optimized hyperparameters."""
-    model = SVC(
-        kernel='rbf',
-        C=10,
-        gamma='scale',
-        probability=True,
+    """Train SVM with LinearSVC for faster training and probability calibration."""
+    # Use LinearSVC for fast training
+    base_model = LinearSVC(
+        C=1.0,
         random_state=42,
-        class_weight='balanced'
+        class_weight='balanced',
+        max_iter=2000
     )
+
+    # Wrap with CalibratedClassifierCV to get probability estimates
+    model = CalibratedClassifierCV(base_model, method='sigmoid', cv=3)
     model.fit(X_train, y_train)
     return model
 

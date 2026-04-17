@@ -16,7 +16,7 @@ This project implements 4 different machine learning models:
   - `model_training.py` - Functions for instantiating and training the ML models.
   - `evaluate_models.py` - Script with helper functions to evaluate the models' performance (Accuracy, Precision, Recall, F1, ROC-AUC).
 - `main.py` - Primary script orchestrating the loading, preprocessing, model training, and evaluation workflows.
-- `app.py` - Flask web application to serve the predictive insights as a web service.
+- `app.py` - Streamlit web application to serve the predictive insights as a web service.
 - `templates/index.html` - HTML Frontend UI for the Flask Web app.
 
 ## How to setup and run
@@ -36,6 +36,6 @@ This project implements 4 different machine learning models:
    This will train the models and save them iteratively to a `models/` directory.
 5. Run the web application:
    ```bash
-   python app.py
+   streamlit run app.py
    ```
-6. Open your web browser and go to `http://127.0.0.1:5000/`.
+6. Open your web browser and go to the URL shown in the terminal (usually `http://localhost:8501`).
